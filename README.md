@@ -2,7 +2,7 @@
 
 Free 2026–2027 calculator that stacks all four OBBBA Schedule 1-A additional deductions — qualified tips (up to $25,000), qualified overtime compensation ($12,500 single / $25,000 MFJ), the enhanced senior deduction ($6,000 per person age 65+), and qualified passenger vehicle loan interest ($10,000) — applies each deduction's own MAGI phase-out, and then translates the total into the **Form W-4 Step 4(b)** amount (2026 W-4 Deductions Worksheet line 15) and the per-paycheck take-home increase. No sign-up.
 
-Live: https://looda0608-art.github.io/schedule-1a-w4/
+Live: https://loodatools.com/schedule-1a-w4/
 
 - `index.html` — page, SEO meta, FAQ JSON-LD, GA4 (G-T49T0RE5WC)
 - `engine.js` — pure calculation engine (browser + Node)

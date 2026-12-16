@@ -290,7 +290,7 @@
     ctx.fillText(E.FILING_LABEL[inp.status] + ' · MAGI ' + fmt(r.magi) + ' · standard deduction ' + fmt(r.std) + ' · pay frequency ' + inp.payFreq + '/yr', 56, 556);
     ctx.fillText('Federal income tax estimate only — not tax advice. State tax, FICA and credits not modeled; states may not conform (e.g., California).', 56, 588);
     ctx.fillStyle = '#4fd1c5'; ctx.font = '700 19px Arial, sans-serif';
-    ctx.fillText('looda0608-art.github.io/schedule-1a-w4/', 56, 640);
+    ctx.fillText('loodatools.com/schedule-1a-w4/', 56, 640);
     return cv;
   }
 
