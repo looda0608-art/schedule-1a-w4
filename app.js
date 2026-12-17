@@ -125,6 +125,17 @@
       $('verdictSub').textContent = 'Enter qualified tips, qualified overtime premium, age 65+ or qualified vehicle loan interest — or lower your MAGI to fall under a phase-out threshold.';
     }
 
+    /* 모바일 sticky bar — 스크롤 없이도 핵심 결론(스택·W-4·절세액)이 보이도록 미러링 */
+    var sbar = $('sbar');
+    if (sbar) {
+      var ok = r.totalAllowed > 0;
+      sbar.classList.toggle('bad', !ok);
+      $('sbarV').textContent = ok ? fmt(r.totalAllowed) + ' → ' + fmt(r.w4.recommended) : 'No deduction';
+      $('sbarT').textContent = ok
+        ? '−' + fmt(r.tax.savings) + '/yr tax · +' + fmt2(r.perPaycheck) + '/' + (inp.payFreq === 52 ? 'wk' : 'check')
+        : 'Tips · overtime · 65+ · car loan';
+    }
+
     var payWord = inp.payFreq === 52 ? 'weekly' : (inp.payFreq === 26 ? 'biweekly' : (inp.payFreq === 24 ? 'semi-monthly' : 'monthly'));
     $('statGrid').innerHTML =
       '<div class="stat acc"><div class="k">Total Schedule 1-A deduction</div><div class="v">' + fmt(r.totalAllowed) + '</div><div class="s">Form 1040 line 13a (' + r.year + ') · stacked with the standard deduction</div></div>' +
@@ -371,6 +382,7 @@
   function init() {
     applyInput(fromQuery() || E.defaults());
     recalc(false);
+    initSticky();
     $$('#calculator input, #calculator select').forEach(function (el) {
       el.addEventListener('input', function () { recalc(); });
       el.addEventListener('change', function () { recalc(); });
@@ -405,6 +417,23 @@
       $('applyMsg').textContent = fmt(Math.round(lastOt.premium)) + ' applied as qualified overtime';
       setTimeout(function () { $('applyMsg').textContent = ''; }, 2600);
     });
+  }
+
+  function initSticky() {
+    var bar = $('sbar'), verdict = $('verdict');
+    if (!bar || !verdict) return;
+    function show(on) {
+      bar.classList.toggle('on', on);
+      document.body.classList.toggle('sbar-open', on);
+    }
+    bar.addEventListener('click', function () {
+      var top = verdict.getBoundingClientRect().top + window.pageYOffset - 60;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    });
+    if (!('IntersectionObserver' in window)) { show(true); return; }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { show(!e.isIntersecting); });
+    }, { rootMargin: '-56px 0px 0px 0px', threshold: 0 }).observe(verdict);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
