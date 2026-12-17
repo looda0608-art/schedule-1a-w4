@@ -301,6 +301,60 @@
     if (window.gtag) { try { window.gtag('event', 'card_download', { source: 'schedule_1a_w4' }); } catch (e) { /* ignore */ } }
   }
 
+  /* ------------------------------------------------- W-2 box 14 verifier */
+  function readVerify() {
+    return {
+      year: num('year'), status: $('status').value, magi: num('magi'),
+      regularRate: num('regularRate'), otHours: num('otHours'), multiplier: num('multiplier'),
+      box14: num('box14'), autoGratuity: num('autoGratuity'), tips: num('tips'), saltPaid: num('saltPaid')
+    };
+  }
+
+  function renderVerify() {
+    if (!$('verifyBody')) return;
+    var v = readVerify();
+    var ot = E.overtimeVerifier(v);
+    var salt = E.saltAllowance(v);
+    lastOt = ot;
+
+    var rows = [
+      ['Overtime pay at ' + ot.multiplier + '× (' + ot.hours.toLocaleString('en-US') + ' hrs × ' + fmt2(ot.rate) + ')', fmt(ot.otPay)],
+      ['<strong>Qualified premium — the only part IRC §225 allows</strong>', '<strong>' + fmt(ot.premium) + '</strong>'],
+      ['The “÷ 3” shortcut on that overtime pay', fmt(ot.thirdShortcut) + (ot.shortcutValid ? ' — exact' : ' — overstates by ' + fmt(ot.shortcutOverstatement))],
+      ['Box 14 code TT reported' + (ot.box14 > 0 ? '' : ' <span class="dim">(none yet — assuming the premium)</span>'), fmt(ot.reported)],
+      ['Reported over the qualified premium — not deductible', ot.excess > 0.5 ? fmt(ot.excess) : '—'],
+      ['Tips after taking the auto-gratuity out', fmt(ot.tipsQualified) + (ot.autoGratuity > 0 ? ' <span class="dim">(−' + fmt(ot.autoGratuity) + ')</span>' : '')],
+      ['SALT allowed this year' + (salt.phasedDown ? ' <span class="dim">(30% phase-down)</span>' : ''), fmt(salt.allowed)],
+      ['SALT you paid over that limit — not deductible', salt.disallowed > 0.5 ? fmt(salt.disallowed) : '—']
+    ];
+    $('verifyBody').innerHTML = rows.map(function (r) {
+      return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>';
+    }).join('');
+
+    var out = [];
+    if (!ot.shortcutValid) {
+      out.push('<strong>Double time:</strong> only 0.5 × the regular rate counts. On ' + fmt2(ot.rate) + '/hour that is ' +
+        fmt2(ot.hourlyPremium) + ' per overtime hour regardless of the multiplier, so the ÷ 3 shortcut overstates the deduction by ' +
+        fmt(ot.shortcutOverstatement) + ' (' + pct(ot.shortcutOverPct) + ').');
+    } else {
+      out.push('<strong>Time and a half:</strong> ÷ 3 is exact here — the overtime pay is 1.5 × the regular rate, so a third of it is the 0.5 premium. Change the multiplier to 2× and the same shortcut breaks.');
+    }
+    if (ot.excess > 0.5) {
+      out.push('<strong>Box 14 check:</strong> payroll reported ' + fmt(ot.reported) + ' but only ' + fmt(ot.premium) +
+        ' qualifies, so ' + fmt(ot.excess) + ' of that will not survive a matching W-2 box 12 code TT. Ask payroll which hours and which multiplier the figure came from.');
+    }
+    if (ot.autoGratuity > 0) {
+      out.push('<strong>Auto-gratuity:</strong> ' + fmt(ot.autoGratuity) + ' of mandatory service charge is wages, not a tip, so the qualified tips figure is ' + fmt(ot.tipsQualified) + '.');
+    }
+    if (salt.phasedDown) {
+      out.push('<strong>SALT:</strong> at MAGI ' + fmt(salt.magi) + ' the ' + fmt(salt.cap) + ' cap drops to ' + fmt(salt.allowed) +
+        '; the rest of what you paid is not deductible, and the Schedule 1-A deductions do not bring it back.');
+    }
+    $('verifyCallout').innerHTML = out.join('<br><br>');
+  }
+
+  var lastOt = null;
+
   /* ----------------------------------------------------------- main */
   var current = null;
 
@@ -310,6 +364,7 @@
     var r = E.analyze(inp);
     current = { r: r, inp: inp, raw: raw };
     render(r, inp);
+    renderVerify();
     if (sync !== false) syncUrl(raw);
   }
 
@@ -338,6 +393,18 @@
       else downloadUrl(cv.toDataURL('image/png'), false);
     });
     $('printBtn').addEventListener('click', function () { window.print(); });
+    $$('#verify input, #verify select').forEach(function (el) {
+      el.addEventListener('input', renderVerify);
+      el.addEventListener('change', renderVerify);
+    });
+    $('applyOtBtn').addEventListener('click', function () {
+      if (!lastOt) return;
+      $('overtime').value = Math.round(lastOt.premium);
+      $('otOk').checked = true;
+      recalc();
+      $('applyMsg').textContent = fmt(Math.round(lastOt.premium)) + ' applied as qualified overtime';
+      setTimeout(function () { $('applyMsg').textContent = ''; }, 2600);
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

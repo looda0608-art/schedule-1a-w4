@@ -222,6 +222,63 @@
     };
   }
 
+  /* ===================================================== W-2 Box 14 verifier
+   * IRC §225 reaches only the FLSA §7 overtime premium — the "half" of time and a
+   * half on hours over 40 in a workweek. Double-time still contributes only 0.5 ×
+   * the regular rate; the rest of the overtime pay is ordinary wages. The IRS
+   * "divide box 12 code TT by 3" shortcut is exact only when every overtime hour
+   * was paid at exactly 1.5 × the regular rate.
+   * Auto-gratuities are service charges, not tips (IRC §224 / Pub. 531), so they
+   * never belong in the qualified tips figure.
+   */
+  var SALT = {
+    2026: { cap: 40400, phaseStart: 505000, floor: 10000 },
+    2027: { cap: 40804, phaseStart: 510050, floor: 10000 }
+  };
+
+  function saltAllowance(inp) {
+    inp = inp || {};
+    var year = Number(inp.year) === 2027 ? 2027 : 2026;
+    var magi = toNum(inp.magi);
+    var paid = toNum(inp.saltPaid);
+    var y = SALT[year];
+    var allowed = Math.max(y.floor, y.cap - 0.30 * Math.max(0, magi - y.phaseStart));
+    var deductible = Math.min(paid, allowed);
+    return {
+      year: year, cap: y.cap, phaseStart: y.phaseStart, floor: y.floor,
+      magi: magi, reduction: y.cap - allowed, allowed: allowed,
+      paid: paid, deductible: deductible, disallowed: Math.max(0, paid - deductible),
+      phasedDown: magi > y.phaseStart
+    };
+  }
+
+  function overtimeVerifier(inp) {
+    inp = inp || {};
+    var hours = toNum(inp.otHours);
+    var rate = toNum(inp.regularRate);
+    var mult = Number(inp.multiplier) === 2 ? 2 : 1.5;
+    var box14 = toNum(inp.box14);
+    var autoGrat = toNum(inp.autoGratuity);
+    var tips = toNum(inp.tips);
+    var otPay = hours * rate * mult;
+    var premium = hours * rate * 0.5;
+    var third = otPay / 3;
+    var exact = Math.abs(mult - 1.5) < 1e-9;
+    var reported = box14 > 0 ? box14 : premium;
+    var cap = DED.overtime.cap.Single;
+    return {
+      hours: hours, rate: rate, multiplier: mult, regularRate: rate,
+      otPay: otPay, premium: premium, premiumCapped: Math.min(premium, cap),
+      thirdShortcut: third, shortcutValid: exact,
+      shortcutOverstatement: third - premium,
+      shortcutOverPct: premium > 0 ? third / premium - 1 : 0,
+      box14: box14, reported: reported, excess: Math.max(0, reported - premium),
+      underReported: Math.max(0, premium - reported),
+      autoGratuity: autoGrat, tipsEntered: tips, tipsQualified: Math.max(0, tips - autoGrat),
+      hourlyPremium: rate * 0.5
+    };
+  }
+
   function analyze(inp) {
     var year = inp.year, status = inp.status;
     var tips = calcTips(inp);
@@ -297,8 +354,9 @@
   }
 
   return {
-    CFG: CFG, DED: DED, FILING_LABEL: FILING_LABEL, PAY_LABEL: PAY_LABEL, PAY_FREQS: PAY_FREQS,
+    CFG: CFG, DED: DED, SALT: SALT, FILING_LABEL: FILING_LABEL, PAY_LABEL: PAY_LABEL, PAY_FREQS: PAY_FREQS,
     defaults: defaults, finalize: finalize, analyze: analyze,
-    bracketTax: bracketTax, marginalRate: marginalRate, stepReduce: stepReduce
+    bracketTax: bracketTax, marginalRate: marginalRate, stepReduce: stepReduce,
+    saltAllowance: saltAllowance, overtimeVerifier: overtimeVerifier
   };
 });

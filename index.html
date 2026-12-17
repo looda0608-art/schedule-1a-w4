@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Schedule 1-A Calculator 2026: Tips, Overtime, Car Loan, Senior</title>
-<meta name="description" content="Is all overtime pay tax-free? What is W-2 box 12 code TT? Free 2026–2027 calculator that stacks all four OBBBA Schedule 1-A deductions — No Tax on Tips ($25,000), No Tax on Overtime ($12,500 / $25,000), the $6,000 senior deduction and new-car loan interest ($10,000) — applies the IRS MAGI phase-outs, then translates the total into W-4 Step 4(b).">
+<title>Schedule 1-A 2026: Tips, Overtime, Car Loan, Senior</title>
+<meta name="description" content="Schedule 1-A calculator 2026-2027: stack the tips, overtime, senior and car-loan deductions, check W-2 box 14 overtime (0.5x only, not the ÷3 shortcut), and get the Form W-4 Step 4(b) number.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://loodatools.com/schedule-1a-w4/">
 <meta name="theme-color" content="#070d17">
@@ -25,7 +25,7 @@
 <meta name="twitter:title" content="Schedule 1-A Deduction Stack + W-4 Translator (2026–2027)">
 <meta name="twitter:description" content="All four OBBBA Schedule 1-A deductions in one calculator — with the MAGI phase-outs, W-4 Step 4(b) amount and per-paycheck take-home increase.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070d17'/%3E%3Ctext x='16' y='23' font-size='17' font-weight='700' text-anchor='middle' fill='%234fd1c5' font-family='Arial,sans-serif'%3E%E2%9C%93%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261216192918">
+<link rel="stylesheet" href="style.css?v=20261217a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -172,6 +172,30 @@
             "@type": "Answer",
             "text": "Box 12 code TT reports qualified overtime compensation for tax years after 2025. It is the FLSA-required overtime premium (generally the “half” portion of time-and-a-half) that feeds the Schedule 1-A overtime deduction; the 1099-NEC / 1099-MISC equivalent applies to non-W-2 workers."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the divide-by-3 shortcut work when I am paid double time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Dividing overtime pay by three returns the 0.5 premium only when every overtime hour was paid at exactly 1.5 times the regular rate. At 2 times the rate, the overtime pay is 2 × rate × hours while the qualified premium is still 0.5 × rate × hours, so dividing by three overstates the deduction by a third of the premium — $6,000 instead of $4,500 on 300 hours at $30 an hour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is an automatic gratuity part of my qualified tips?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A mandatory service charge — an automatic gratuity added to a bill — is a service charge paid by the employer, not a tip, under the IRS position in Publication 531 and the §224 rule that qualified tips must be voluntarily paid by the customer. It is wages, it stays taxable, and it must come out before the $25,000 tips cap and the MAGI phase-out are applied."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Schedule 1-A change the SALT cap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The state and local tax deduction is still capped at $40,400 for 2026 and $40,804 for 2027, reduced by 30% of MAGI above $505,000 or $510,050 down to a $10,000 floor. The Schedule 1-A deductions reduce taxable income below the line and do not restore SALT capacity, so a high earner can lose SALT deduction while gaining the overtime and tips deductions."
+          }
         }
       ]
     }
@@ -206,6 +230,7 @@
   <section class="hero">
     <p class="eyebrow">OBBBA Schedule 1-A · IRC §224 · §225 · §151(d)(5)(C) · §163(h)(4) · Form W-4 Step 4(b)</p>
     <h1>Stack all four <span class="hl">Schedule 1-A</span> deductions — then tell payroll the exact W-4 number</h1>
+    <p class="lede"><strong>Short answer:</strong> the overtime deduction is not all of your overtime pay — only the <em>half</em> of time and a half, which is 0.5 × your regular rate on hours over 40 in a week. Double time counts the same 0.5, so payroll's “box 14 ÷ 3” shortcut is exact only at exactly 1.5×. A mandatory auto-gratuity is never a qualified tip. And the four deductions do nothing for the SALT cap, which drops from $40,000 only above MAGI $500,000.</p>
     <p class="lede">Tips, overtime premium, the 65+ senior deduction and new-car loan interest each phase out at a different income level. This calculator stacks all four in one pass, shows what actually survives the MAGI phase-outs, and translates the result into the <strong>Form W-4 Step 4(b)</strong> amount and the extra take-home pay you should see <strong>per paycheck</strong> — the step most Schedule 1-A calculators skip.</p>
     <div class="hero-meta">
       <span>✓ Tips $25,000 · Overtime $12,500 / $25,000</span>
@@ -323,6 +348,64 @@
     </div>
   </section>
 
+  <section id="verify" class="calc" aria-labelledby="verifyTitle">
+    <h2 id="verifyTitle">W-2 Box 14 / overtime 0.5× verifier</h2>
+    <p class="hint">Only the <strong>half</strong> of time and a half counts. Enter what payroll paid and the verifier shows the qualified premium, what the “divide by 3” shortcut would claim instead, whether box 14 code TT is overstated, whether an auto-gratuity has been mixed into tips, and how much of your SALT survives the $40,000 cap.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>What payroll paid you</h3>
+        <div class="row2">
+          <div class="field">
+            <label for="regularRate">Regular rate per hour <span class="dim">(FLSA regular rate)</span></label>
+            <div class="money"><span>$</span><input id="regularRate" type="number" min="0" step="0.5" value="30" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <label for="otHours">Overtime hours in the year <span class="dim">(over 40 a week)</span></label>
+            <input id="otHours" type="number" min="0" step="10" value="300" inputmode="numeric">
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="multiplier">Overtime multiplier paid</label>
+            <select id="multiplier">
+              <option value="1.5" selected>1.5× — time and a half</option>
+              <option value="2">2× — double time</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="box14">Box 14 / box 12 code TT reported <span class="dim">(optional)</span></label>
+            <div class="money"><span>$</span><input id="box14" type="number" min="0" step="100" value="0" inputmode="numeric"></div>
+            <p class="hint">Leave 0 if payroll reported nothing yet.</p>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="autoGratuity">Auto-gratuity inside your tips <span class="dim">(service charges)</span></label>
+            <div class="money"><span>$</span><input id="autoGratuity" type="number" min="0" step="100" value="0" inputmode="numeric"></div>
+            <p class="hint">A mandatory service charge is not a tip (IRC §224; Pub. 531).</p>
+          </div>
+          <div class="field">
+            <label for="saltPaid">State and local tax you paid <span class="dim">(income + property)</span></label>
+            <div class="money"><span>$</span><input id="saltPaid" type="number" min="0" step="500" value="15000" inputmode="numeric"></div>
+            <p class="hint">Only matters if you itemize.</p>
+          </div>
+        </div>
+        <button id="applyOtBtn" class="btn small primary" type="button">Apply the qualified premium to the stack</button>
+        <span id="applyMsg" class="copymsg" aria-live="polite"></span>
+      </div>
+
+      <div class="card">
+        <h3>The three things that go wrong</h3>
+        <div class="tablewrap">
+          <table class="tbl" aria-label="Overtime, tips and SALT verification">
+            <tbody id="verifyBody"></tbody>
+          </table>
+        </div>
+        <div class="callout" id="verifyCallout"></div>
+      </div>
+    </div>
+  </section>
+
   <section id="results" class="results" aria-live="polite">
     <div id="verdict" class="verdict">
       <p id="verdictBig" class="verdict-big">—</p>
@@ -409,6 +492,32 @@
     </ul>
   </section>
 
+  <section id="compare" class="card">
+    <h2>LoodaTools vs payroll's raw Box 14 numbers</h2>
+    <p class="lede">Payroll reports what it paid; the IRS only lets you deduct the premium part. The difference between those two numbers is the most common reason a Schedule 1-A overtime claim comes back with a letter — and the reason the “divide by 3” rule of thumb quietly fails for anyone whose overtime is not exactly time and a half.</p>
+    <div class="tablewrap">
+      <table class="tbl" aria-label="LoodaTools compared with payroll box 14 figures">
+        <thead><tr><th>Question</th><th>Payroll Box 14 / Box 12 code TT</th><th>LoodaTools</th></tr></thead>
+        <tbody>
+          <tr><td>What is reported</td><td>Overtime pay, which may include double time and non-FLSA bonuses</td><td>Only 0.5 × regular rate × overtime hours, with double time contributing the same 0.5</td></tr>
+          <tr class="hl"><td>The ÷ 3 shortcut</td><td>Applied to whatever the overtime pay is</td><td>Tells you whether it is valid (exactly 1.5×) or by how much it overstates the deduction</td></tr>
+          <tr><td>Tips</td><td>Box 7 plus box 12 code TP, with service charges mixed in</td><td>Auto-gratuities removed before the $25,000 cap and the phase-out</td></tr>
+          <tr><td>SALT</td><td>Not their job</td><td>$40,400 / $40,804 cap with the 30% phase-down over $505,000 / $510,050 and the $10,000 floor</td></tr>
+          <tr><td>W-4 output</td><td>None</td><td>Step 4(b) line 15 and the per-paycheck take-home change</td></tr>
+          <tr><td>Sources shown</td><td>Payroll software</td><td>IRC §224 / §225, Schedule 1-A, the 2026 W-4 worksheet and the IRS FAQs</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Official sources behind the comparison:
+      <a href="https://www.law.cornell.edu/uscode/text/26/225">26 U.S.C. §225 (overtime)</a> ·
+      <a href="https://www.law.cornell.edu/uscode/text/26/224">26 U.S.C. §224 (tips)</a> ·
+      <a href="https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf">2026 Schedule 1-A (Form 1040)</a> ·
+      <a href="https://www.irs.gov/forms-pubs/about-form-w-4">Form W-4 and its Deductions Worksheet</a> ·
+      <a href="https://www.irs.gov/publications/p531">IRS Publication 531 (tip income)</a> ·
+      <a href="https://www.law.cornell.edu/uscode/text/26/164">26 U.S.C. §164(b)(7) (SALT cap)</a>
+    </p>
+  </section>
+
   <section id="faq" class="faq card">
     <h2>Frequently asked questions</h2>
     <details open>
@@ -454,6 +563,12 @@
   <details><summary>Is all overtime pay tax-free?</summary>
     <p>No. Only FLSA-required overtime premium pay above your regular rate — generally the “half” portion of time-and-a-half — qualifies for the Schedule 1-A overtime deduction, up to the statutory cap ($12,500 single / $25,000 joint for 2026–2027), and the deduction phases out above the MAGI threshold. Base pay, straight-time pay for overtime hours, and overtime required only by state law or a union contract do not qualify.</p>
   </details>
+  <details><summary>Does the divide-by-3 shortcut work when I am paid double time?</summary>
+    <p>No. Dividing overtime pay by three returns the 0.5 premium only when every overtime hour was paid at exactly 1.5 times the regular rate. At 2 times the rate, the overtime pay is 2 × rate × hours while the qualified premium is still 0.5 × rate × hours, so dividing by three overstates the deduction by a third of the premium — $6,000 instead of $4,500 on 300 hours at $30 an hour.</p></details>
+  <details><summary>Is an automatic gratuity part of my qualified tips?</summary>
+    <p>No. A mandatory service charge — an automatic gratuity added to a bill — is a service charge paid by the employer, not a tip, under the IRS position in Publication 531 and the §224 rule that qualified tips must be voluntarily paid by the customer. It is wages, it stays taxable, and it must come out before the $25,000 tips cap and the MAGI phase-out are applied.</p></details>
+  <details><summary>Does Schedule 1-A change the SALT cap?</summary>
+    <p>No. The state and local tax deduction is still capped at $40,400 for 2026 and $40,804 for 2027, reduced by 30% of MAGI above $505,000 or $510,050 down to a $10,000 floor. The Schedule 1-A deductions reduce taxable income below the line and do not restore SALT capacity, so a high earner can lose SALT deduction while gaining the overtime and tips deductions.</p></details>
   <details><summary>What is W-2 box 12 code TT?</summary>
     <p>Box 12 code TT reports qualified overtime compensation for tax years after 2025. It is the FLSA-required overtime premium (generally the “half” portion of time-and-a-half) that feeds the Schedule 1-A overtime deduction; the 1099-NEC / 1099-MISC equivalent applies to non-W-2 workers.</p>
   </details>
@@ -573,7 +688,7 @@
   </div>
 </footer>
 
-<script src="engine.js?v=20261216192918"></script>
-<script src="app.js?v=20261216192918"></script>
+<script src="engine.js?v=20261217a"></script>
+<script src="app.js?v=20261217a"></script>
 </body>
 </html>
