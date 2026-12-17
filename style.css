@@ -131,6 +131,11 @@ details.adv summary{cursor:pointer;color:var(--dim);font-size:13px;margin-bottom
 .moregrid a:hover{border-color:var(--acc)}
 .site{border-top:1px solid var(--bd);margin-top:26px;padding:20px 0 34px;color:var(--dim-2);font-size:12.5px;text-align:center}
 .site p{margin:4px 0}
+/* ── 애드센스 자리 (승인 전에는 hidden — 빈 공간·외부 제휴 링크 없음) ── */
+.ad-slot{margin:26px auto;clear:both;text-align:center;max-width:1080px}
+.ad-slot[hidden]{display:none}
+.ad-slot:not([hidden]){min-height:280px}
+@media(max-width:600px){.ad-slot:not([hidden]){min-height:250px}}
 @media (max-width:900px){
   .gates{grid-template-columns:repeat(2,1fr)}
   .stats{grid-template-columns:repeat(2,1fr)}
@@ -165,7 +170,7 @@ body.sbar-open{padding-bottom:76px}
 @media print{
   body{background:#fff;color:#111}
   .sbar{display:none!important}
-  .topbar,.hero,.calc,#rules,#how,#faq,#sources,.more,.site,.btns,.actions,.kmc,#whyBlock{display:none!important}
+  .topbar,.hero,.calc,#rules,#how,#faq,#sources,.more,.site,.btns,.actions,.kmc,#whyBlock,.ad-slot{display:none!important}
   .wrap{max-width:none;padding:0}
   .card,.verdict,.stat,.gate,.whycard,.callout,.alert,.info{background:#fff!important;border-color:#bbb!important;color:#111!important;break-inside:avoid}
   .verdict-big,.stat .v,.gate-big{color:#111!important}
